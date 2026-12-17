@@ -1,0 +1,17 @@
+name: إنتاج الفيلم الوثائقي
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt && python main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: honnaalhiragaer-video
+          path: honnaalhiragaer_doc.mp4
