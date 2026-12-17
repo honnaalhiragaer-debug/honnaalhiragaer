@@ -1,2 +1,2 @@
 edge-tts
-moviepy
+moviepy<2.0
